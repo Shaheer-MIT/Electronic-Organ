@@ -2,17 +2,123 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>20-Key Electronic Organ</title>
-  <link rel="stylesheet" href="style.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#140d08" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>B-3000 Pro Electronic Organ</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <div class="console-chassis">
+    <!-- Top Header & Presets -->
+    <header class="console-header">
+      <div class="brand">
+        <span class="power-led" id="powerLed"></span>
+        <div>
+          <h1>B-3000 PRO</h1>
+          <span class="subtitle">ELECTRONIC TONEWHEEL ORGAN</span>
+        </div>
+      </div>
 
-  <h1>Electronic Organ</h1>
-  <p>Click the keys or use your computer keyboard rows to play!</p>
+      <div class="preset-bar">
+        <span class="section-label">VOICE PRESETS</span>
+        <div class="btn-group" id="presetButtons">
+          <button class="hw-btn active" data-preset="gospel">Gospel Full</button>
+          <button class="hw-btn" data-preset="jazz">Jimmy Jazz</button>
+          <button class="hw-btn" data-preset="cathedral">Cathedral</button>
+          <button class="hw-btn" data-preset="rock">Rock Drive</button>
+          <button class="hw-btn" data-preset="tibia">Mellow Tibia</button>
+        </div>
+      </div>
 
-  <div class="organ-keyboard" id="keyboard"></div>
+      <div class="header-actions">
+        <div class="octave-control">
+          <button class="hw-btn small" id="octDown">- OCT</button>
+          <span id="octDisplay" class="digital-readout">0</span>
+          <button class="hw-btn small" id="octUp">+ OCT</button>
+        </div>
+        <button class="hw-btn fullscreen-btn" id="fullscreenBtn" title="Fullscreen Mode">⛶</button>
+      </div>
+    </header>
 
-  <script src="script.js"></script>
+    <!-- Control Deck: Drawbars, Bandwidth Filter, Rotary & Effects -->
+    <section class="control-deck">
+      <!-- 6 Harmonic Drawbars -->
+      <div class="panel drawbar-panel">
+        <div class="panel-title">HARMONIC DRAWBARS</div>
+        <div class="drawbars-grid" id="drawbarsContainer"></div>
+      </div>
+
+      <!-- Bandwidth Selection & Tone Filter -->
+      <div class="panel bandwidth-panel">
+        <div class="panel-title">BANDWIDTH & FILTER SELECT</div>
+        <div class="bandwidth-buttons" id="bandwidthButtons">
+          <button class="hw-btn bw-btn" data-bw="narrow" data-freq="850" data-q="1.8">
+            <span class="led"></span>NARROW (850Hz)
+          </button>
+          <button class="hw-btn bw-btn active" data-bw="warm" data-freq="2400" data-q="1.2">
+            <span class="led"></span>WARM (2.4kHz)
+          </button>
+          <button class="hw-btn bw-btn" data-bw="bright" data-freq="5800" data-q="1.5">
+            <span class="led"></span>BRIGHT (5.8kHz)
+          </button>
+          <button class="hw-btn bw-btn" data-bw="full" data-freq="16000" data-q="0.7">
+            <span class="led"></span>FULL OPEN
+          </button>
+        </div>
+
+        <div class="sliders-row">
+          <div class="knob-control">
+            <label for="cutoffSlider">CUTOFF <span id="cutoffVal">2400 Hz</span></label>
+            <input type="range" id="cutoffSlider" min="300" max="16000" value="2400" step="10" />
+          </div>
+          <div class="knob-control">
+            <label for="resSlider">RESONANCE <span id="resVal">1.2</span></label>
+            <input type="range" id="resSlider" min="0.5" max="8.0" value="1.2" step="0.1" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Leslie Rotary Speaker & Organ Expression -->
+      <div class="panel rotary-panel">
+        <div class="panel-title">ROTARY SPEAKER & EXPRESSION</div>
+        <div class="rotary-buttons" id="rotaryButtons">
+          <button class="hw-btn rot-btn" data-speed="stop">BRAKE</button>
+          <button class="hw-btn rot-btn active" data-speed="chorale">CHORALE</button>
+          <button class="hw-btn rot-btn" data-speed="tremolo">TREMOLO</button>
+        </div>
+
+        <div class="toggle-row">
+          <button class="hw-btn toggle-btn active" id="percussionToggle">PERC 2nd/3rd</button>
+          <button class="hw-btn toggle-btn active" id="keyClickToggle">KEY CLICK</button>
+        </div>
+
+        <div class="sliders-row">
+          <div class="knob-control">
+            <label for="driveSlider">TUBE DRIVE <span id="driveVal">25%</span></label>
+            <input type="range" id="driveSlider" min="0" max="100" value="25" />
+          </div>
+          <div class="knob-control">
+            <label for="reverbSlider">REVERB <span id="reverbVal">30%</span></label>
+            <input type="range" id="reverbSlider" min="0" max="100" value="30" />
+          </div>
+          <div class="knob-control">
+            <label for="masterVolSlider">MASTER <span id="masterVolVal">80%</span></label>
+            <input type="range" id="masterVolSlider" min="0" max="100" value="80" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Zero-Latency Multi-Touch Organ Manual -->
+    <main class="manual-container">
+      <div class="organ-keyboard" id="keyboard"></div>
+    </main>
+  </div>
+
+  <script src="audio-engine.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
